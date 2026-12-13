@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>河南暴雪</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #0b1a2e 0%, #1a2f40 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 雪花飘落效果 —— 纯CSS装饰 */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.5rem;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.9;
+            }
+            70% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0.1;
+            }
+        }
+
+        /* 主卡片 */
+        .card {
+            background: rgba(10, 25, 40, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3rem 3rem 2rem 2rem;
+            padding: 3rem 2.5rem 2.8rem;
+            max-width: 780px;
+            width: 100%;
+            box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+            border: 1px solid rgba(180, 220, 255, 0.2);
+            transition: transform 0.2s ease;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* 装饰冰晶 */
+        .card::before {
+            content: "❄️";
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.8rem;
+            filter: drop-shadow(0 6px 6px rgba(0, 20, 40, 0.9));
+            opacity: 0.9;
+            background: #0b1a2e;
+            padding: 0 10px;
+            border-radius: 50%;
+            line-height: 1;
+            color: #d4ecff;
+            text-shadow: 0 0 15px #aae0ff;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #eef7ff;
+            text-shadow: 0 4px 15px #003366, 0 0 25px #0077be, 0 0 40px #4a9eff;
+            margin-top: 0.2rem;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+            word-break: break-word;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        }
+
+        /* 英文/副标题 */
+        .subhead {
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #b2d4ee;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            border-bottom: 1px dashed rgba(100, 170, 230, 0.4);
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* 暴雪符号/装饰 */
+        .storm-icon {
+            font-size: 2.8rem;
+            margin: 0.5rem 0 1.2rem 0;
+            filter: drop-shadow(0 0 12px #5fa9e0);
+            opacity: 0.9;
+            word-spacing: 12px;
+            color: #cfebff;
+        }
+
+        /* 描述文字 */
+        .description {
+            color: #d9eaff;
+            font-size: 1.3rem;
+            font-weight: 400;
+            line-height: 1.7;
+            margin: 1.8rem 0 2rem 0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            padding: 0 0.5rem;
+            font-style: italic;
+            background: linear-gradient(to right, transparent, rgba(70, 130, 200, 0.15), transparent);
+            padding: 0.8rem 0.5rem;
+            border-radius: 50px;
+        }
+
+        /* 天气数据卡片网格 */
+        .weather-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 2rem 0 1.5rem 0;
+        }
+
+        .weather-item {
+            background: rgba(20, 45, 70, 0.65);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 2rem;
+            padding: 1rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 130px;
+            border: 1px solid rgba(140, 200, 255, 0.25);
+            box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+            transition: all 0.15s ease;
+        }
+
+        .weather-item:hover {
+            border-color: rgba(190, 230, 255, 0.6);
+            background: rgba(30, 60, 90, 0.75);
+            transform: scale(1.02);
+        }
+
+        .weather-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8bb9e0;
+            font-weight: 400;
+            margin-bottom: 0.4rem;
+        }
+
+        .weather-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+            text-shadow: 0 0 12px rgba(80, 180, 255, 0.7);
+        }
+
+        .weather-unit {
+            font-size: 0.9rem;
+            color: #b0d0f0;
+            margin-left: 2px;
+            font-weight: 400;
+        }
+
+        /* 预警信号 */
+        .alert {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(180, 30, 30, 0.65);
+            backdrop-filter: blur(5px);
+            border: 1px solid #ff8a8a;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            color: #ffe4e4;
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin: 1rem 0 1.5rem 0;
+            box-shadow: 0 0 25px rgba(255, 70, 70, 0.5), 0 0 0 1px rgba(255, 200, 200, 0.3) inset;
+            text-shadow: 0 2px 5px #400000;
+            gap: 12px;
+        }
+
+        .alert span {
+            font-size: 1.6rem;
+            filter: drop-shadow(0 0 8px #ffbaba);
+        }
+
+        /* 底部信息 */
+        .footer-note {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #86aac7;
+            border-top: 1px solid rgba(100, 160, 220, 0.2);
+            padding-top: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .footer-note i {
+            font-style: normal;
+            background: rgba(60, 110, 160, 0.3);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            color: #c2ddf8;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 580px) {
+            .card {
+                padding: 2.5rem 1.5rem 2rem;
+                border-radius: 2rem 2rem 1.5rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 3rem;
+                letter-spacing: 2px;
+            }
+
+            .subhead {
+                font-size: 0.9rem;
+                letter-spacing: 4px;
+            }
+
+            .description {
+                font-size: 1.1rem;
+                line-height: 1.6;
+            }
+
+            .weather-item {
+                padding: 0.8rem 1.2rem;
+                min-width: 110px;
+            }
+
+            .weather-value {
+                font-size: 1.6rem;
+            }
+
+            .alert {
+                font-size: 1rem;
+                padding: 0.6rem 1.5rem;
+            }
+
+            .storm-icon {
+                font-size: 2.2rem;
+            }
+
+            .footer-note {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            .weather-grid {
+                gap: 0.8rem;
+            }
+
+            .weather-item {
+                min-width: 90px;
+                padding: 0.6rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 纯CSS雪花装饰 —— 随机位置和速度，由内联样式生成 -->
+    <div class="snowflake" style="left: 5%; animation-duration: 9s; font-size: 1.2rem; opacity: 0.7;">❄️</div>
+    <div class="snowflake" style="left: 15%; animation-duration: 14s; font-size: 1.8rem; opacity: 0.5;">❄️</div>
+    <div class="snowflake" style="left: 28%; animation-duration: 11s; font-size: 1rem; opacity: 0.8;">❄️</div>
+    <div class="snowflake" style="left: 37%; animation-duration: 16s; font-size: 2rem; opacity: 0.4;">❄️</div>
+    <div class="snowflake" style="left: 49%; animation-duration: 8s; font-size: 1.4rem; opacity: 0.9;">❄️</div>
+    <div class="snowflake" style="left: 58%; animation-duration: 13s; font-size: 1.6rem; opacity: 0.6;">❄️</div>
+    <div class="snowflake" style="left: 67%; animation-duration: 10s; font-size: 1.1rem; opacity: 0.8;">❄️</div>
+    <div class="snowflake" style="left: 79%; animation-duration: 15s; font-size: 2.2rem; opacity: 0.5;">❄️</div>
+    <div class="snowflake" style="left: 88%; animation-duration: 12s; font-size: 1.5rem; opacity: 0.7;">❄️</div>
+    <div class="snowflake" style="left: 96%; animation-duration: 9.5s; font-size: 1.3rem; opacity: 0.6;">❄️</div>
+    <div class="snowflake" style="left: 22%; animation-duration: 18s; font-size: 2rem; opacity: 0.3;">❄️</div>
+    <div class="snowflake" style="left: 73%; animation-duration: 17s; font-size: 1rem; opacity: 0.5;">❄️</div>
+
+    <main class="card">
+        <!-- 标题：河南暴雪 -->
+        <h1>河南暴雪</h1>
+        <div class="subhead">HENAN BLIZZARD</div>
+
+        <!-- 暴雪图标组 -->
+        <div class="storm-icon">❄️🌨️❄️</div>
+
+        <!-- 描述文字：暴雪预警信息 -->
+        <div class="description">
+            强冷空气持续影响，河南多地出现暴雪到大暴雪，<br>积雪深度破历史极值，请注意防范。
+        </div>
+
+        <!-- 天气数据展示区 -->
+        <div class="weather-grid">
+            <div class="weather-item">
+                <div class="weather-label">气温</div>
+                <div class="weather-value">-8<span class="weather-unit">°C</span></div>
+            </div>
+            <div class="weather-item">
+                <div class="weather-label">风力</div>
+                <div class="weather-value">7<span class="weather-unit">级</span></div>
+            </div>
+            <div class="weather-item">
+                <div class="weather-label">积雪</div>
+                <div class="weather-value">22<span class="weather-unit">cm</span></div>
+            </div>
+            <div class="weather-item">
+                <div class="weather-label">能见度</div>
+                <div class="weather-value">0.3<span class="weather-unit">km</span></div>
+            </div>
+        </div>
+
+        <!-- 暴雪红色预警信号 -->
+        <div class="alert">
+            <span>⚠️</span> 暴雪红色预警 <span>⚠️</span>
+        </div>
+
+        <!-- 底部附加信息 -->
+        <div class="footer-note">
+            <i>郑州 · 洛阳 · 新乡</i>
+            <i>道路结冰橙色预警</i>
+            <i>非必要不出行</i>
+        </div>
+    </main>
+
+</body>
+</html>
