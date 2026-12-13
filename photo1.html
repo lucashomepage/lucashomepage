@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的摄影作品集</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 顶部标题栏 */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* 保存按钮样式 */
+        .save-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+        }
+
+        .save-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+
+        /* 画廊容器 */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* 照片卡片样式 */
+        .photo-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 图片说明 */
+        .photo-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-card:hover .photo-info {
+            opacity: 1;
+        }
+
+        .photo-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .photo-info p {
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .save-btn {
+                position: static;
+                margin-top: 20px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>光影瞬间</h1>
+        <p class="subtitle">记录生活中的美好摄影集</p>
+        <button class="save-btn" onclick="savePage()">⬇️ 导出保存网页</button>
+    </header>
+
+    <main class="gallery-container">
+        <!-- 照片 1 -->
+        <div class="photo-card">
+            <!-- 请确保图片名称与代码中一致，如果不同，请修改 src 里的文件名 -->
+            <img src="photo1.jpg" alt="头戴毛巾的男孩" onerror="this.src='https://via.placeholder.com/600x800?text=请替换为+photo1.jpg'">
+            <div class="photo-info">
+                <h3>纯真时刻</h3>
+                <p>抓拍于室内，柔软的毛巾和清澈的眼神。</p>
+            </div>
+        </div>
+
+        <!-- 照片 2 -->
+        <div class="photo-card">
+            <!-- 请确保图片名称与代码中一致，如果不同，请修改 src 里的文件名 -->
+            <img src="photo2.jpg" alt="用望远镜看城市的男孩" onerror="this.src='https://via.placeholder.com/800x600?text=请替换为+photo2.jpg'">
+            <div class="photo-info">
+                <h3>眺望远方</h3>
+                <p>在高层建筑的观景台，透过望远镜探索城市边界。</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024 我的摄影作品集 | 保留所有权利</p>
+    </footer>
+
+    <!-- 导出保存功能脚本 -->
+    <script>
+        function savePage() {
+            // 获取当前网页的完整 HTML 代码
+            const htmlContent = document.documentElement.outerHTML;
+            
+            // 创建一个 Blob 对象
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            
+            // 创建一个隐藏的下载链接
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '我的摄影作品集.html'; // 导出的文件名
+            
+            // 触发点击下载
+            document.body.appendChild(a);
+            a.click();
+            
+            // 清理
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('网页代码已成功导出！请将图片和该 HTML 文件放在同一文件夹下查看。');
+        }
+    </script>
+</body>
+</html>
